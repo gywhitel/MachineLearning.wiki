@@ -30,7 +30,7 @@ xlabel('t/s'),title('Step response rotors velocity')
 subplot(2,2,4)
 SR2 = step(M_pz(2),t);grid on
 xlabel('t/s'),title('Step response of 2nd loads velocity')
-
+![](Programming/bode.png)
 ## Frequency response
 figure(2)
 
