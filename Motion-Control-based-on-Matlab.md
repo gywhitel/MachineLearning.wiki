@@ -33,7 +33,7 @@ xlabel('t/s'),title('Step response of 2nd loads velocity')
 ![](Programming/bode.png)
 ## Frequency response
 figure(2)
-
+![](Programming/Photos/bode.png)
 subplot(1,2,1)
 bode(M_pz(1));grid on,title('Bode diagram of rotor')
 
