@@ -29,7 +29,15 @@ None!=0
 ### 常量
 大写的变量名表示常量(习惯上，实际可变)
 ### list 列表
+Index starts from 0.
+Way to create a list:
+```
+entropy = [dtree.entropy(monkdata.monk1),
+         dtree.entropy(monkdata.monk2),
+        dtree.entropy(monkdata.monk3)]
+```
 list内元素可以不同
+```
 letters=['A','B','C']
 letters[0]='A'
 letters[-1]='C'
@@ -41,6 +49,7 @@ extend(list)
 #将一个列表中所有元素添加到另一个list中
 insert(i,x)
 #将x插入到list中第i个位置
+```
 ### tuple元组
 和list类似，但是初始化后不能修改
 ### Dictionary
@@ -279,6 +288,4 @@ lisa.print_score()
 	15 'M'
 	Give the class a new attribute. Its instances can share the attribute
 ```
-## title 2
-### title 3
 
