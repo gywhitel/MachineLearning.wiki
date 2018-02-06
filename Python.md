@@ -118,22 +118,27 @@ EX:
 	    elif ans<num: print('too small')
 	    else : print('You got the right answer, %d' %num)
 ```
-20. List   列表
-	有点像数组，
-	ex: range(1,10)=[1,2,3,4,5,6,7,8,9]
-	List 内元素可以不一致
+20. List   列表  
+	- 有点像数组，
+	ex:   
+`range(1,10)=[1,2,3,4,5,6,7,8,9]`
+	- List 内元素可以不一致
 	Ex:
 	L=['meat',365,True]
-	• 访问list中元素
+	-  访问list中元素  
 	L[1]==365,L[0]='meat'
-	• 修改list中元素
+	-  修改list中元素  
 	直接对元素赋值
-	• 向list中添加元素by using append
-	L.append(111)
+	- 向list中添加元素by using append  
+```	
+L.append(111)
 	L==['meat',365,True,111]
-	• 删除list中元素-del
+```
+- 删除list中元素-del
+```
 	Del L(0)
 	L=[365,True,111}
+```
 	其他元素提前一位
 21. 操作字符串
 	• 字符串的分割
