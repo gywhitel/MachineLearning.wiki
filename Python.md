@@ -187,7 +187,14 @@ EX:
 * len()计算str包含的字符数
 * split() 按照（）内字符分割字符串，（为空格）
 * find()
-* 格式化输出 ---- 占位符：%d-int,%f-float,%s-string,%x十六进制整数  
+* 格式化输出 ---- 占位符：%d-int,%f-float,%s-string,%x十六进制整数
+```
+for j in range(0,3):
+    for i in range(0,6):
+        print('The Info Gain of A%d of MONK-%d is' % ((i+1), (j+1)),)
+        print(dtree.averageGain(data[j], monkdata.attributes[i]))
+```
+Only one '`%`  
 
 ### 布尔值True,False
 可用and,or,not 运算
