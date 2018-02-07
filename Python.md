@@ -455,20 +455,18 @@ lisa.print_score()
 ## Breakpoint cannot be hit while debugging in VSCode
 
 
-``` 
-"name": "Python",
-            "type": "python",
-            "request": "launch",
-            "stopOnEntry": true,
-            "pythonPath": "${config:python.pythonPath}",
-            "program": "${file}",
-            "cwd": "${workspaceFolder}",
-            "env": {"name":"value"},
-            "envFile": "${workspaceFolder}/.env",
-            "debugOptions": [
-                "DebugStdLib",
-                "RedirectOutput"
-```
+`"name": "Python",`
+            `"type": "python",`
+            `"request": "launch",`
+            `"stopOnEntry": true,`
+            `"pythonPath": "${config:python.pythonPath}",`
+            `"program": "${file}",`
+            `"cwd": "${workspaceFolder}",`
+            `"env": {"name":"value"},`
+            `"envFile": "${workspaceFolder}/.env",`
+            `"debugOptions": [`
+                `"DebugStdLib",`
+                `"RedirectOutput"`
 
 
 After add arguments to env and debugOption, it works!
