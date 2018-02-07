@@ -451,3 +451,22 @@ lisa.print_score()
 	Give the class a new attribute. Its instances can share the attribute
 ```
 
+# Problems
+## Breakpoint cannot be hit while debugging in VSCode
+``` 
+"name": "Python",
+            "type": "python",
+            "request": "launch",
+            "stopOnEntry": true,
+            "pythonPath": "${config:python.pythonPath}",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "env": {"name":"value"},
+            "envFile": "${workspaceFolder}/.env",
+            "debugOptions": [
+                "DebugStdLib",
+                "RedirectOutput"
+```
+After add arguments to env and debugOption, it works!
+- At first, `env` has no arguments. I guess, this is why the variables displays nothing.
+- `RedirectOutput` is the only argument of `debugOptions`, which would directly output everything. Maybe this is why the program never stop. 
