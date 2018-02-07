@@ -164,7 +164,7 @@ Only one '`%`
 		'apple;pear;orange'
 ```
     - 遍历 `for…in…`
-	```
+```
 s='a string'  
 	for c in s
 	• 字符串不能通过访问修改值
@@ -362,33 +362,35 @@ name: jack age: 31 other: {}
 包裹位置传递
 将传递的参数组成一个tuple
 ```
->>> def func(*pack):
+def func(*pack):
 	print (type(pack))
 	print(pack)
-# We defined a function that can take any number of parameters
-# Variable number of Arguments
->>> func(1)
+//We defined a function that can take any number of parameters
+//Variable number of Arguments
+func(1)
 <class 'tuple'>
 (1,)
->>> func(1,2,3)
+func(1,2,3)
 <class 'tuple'>
 (1, 2, 3)
->>> func('str1','str2')
+func('str1','str2')
 <class 'tuple'>
 ('str1', 'str2')
 ```
 #### 包裹关键字传递
 传递变量必须以key=value的形式 将传递的变量组成一个dictionary
 ```
->>> def func(**info):
+def func(**info):
 	print(type(info))
 	print(info)
->>> func(jack=20,jason=23)
+func(jack=20,jason=23)
 <class 'dict'>
-#the arguments we gave form a dictionary
+//the arguments we gave form a dictionary
 {'jack': 20, 'jason': 23}
 ```
 ---
+
+
 # Object-Oriented Programming
 假设我们要处理学生的成绩表，为了表示一个学生的成绩，面向过程的程序可以用一个dict表示：
 ```	
@@ -412,12 +414,14 @@ def print_score(std):
         print('%s: %s' % (self.name, self.score))
 ```
 给对象发消息实际上就是调用对象对应的关联函数，我们称之为对象的方法（Method）。面向对象的程序写出来就像这样：
+
 ```
 bart = Student('Bart Simpson', 59)
 lisa = Student('Lisa Simpson', 87)
 bart.print_score()
 lisa.print_score()
 ```
+
 面向对象的设计思想是从自然界中来的，因为在自然界中，类（Class）和实例（Instance）的概念是很自然的。Class是一种抽象概念，比如我们定义的Class——Student，是指学生这个概念，而实例（Instance）则是一个个具体的Student，比如，Bart Simpson和Lisa Simpson是两个具体的Student。
 	
 ```
@@ -454,20 +458,21 @@ lisa.print_score()
 # Problems
 ## Breakpoint cannot be hit while debugging in VSCode
 
-
-`"name": "Python",`
-            `"type": "python",`
-            `"request": "launch",`
-            `"stopOnEntry": true,`
-            `"pythonPath": "${config:python.pythonPath}",`
-            `"program": "${file}",`
-            `"cwd": "${workspaceFolder}",`
-            `"env": {"name":"value"},`
-            `"envFile": "${workspaceFolder}/.env",`
-            `"debugOptions": [`
-                `"DebugStdLib",`
-                `"RedirectOutput"`
-
+```
+//Launch.json Configuration
+"name": "Python",
+           "type": "python",
+           "request": "launch",
+           "stopOnEntry": true,
+           "pythonPath": "${config:python.pythonPath}",
+            "program": "${file}",
+            "cwd": "${workspaceFolder}",
+            "env": {"name":"value"},`
+            "envFile": "${workspaceFolder}/.env",
+            "debugOptions": [
+                "DebugStdLib",
+                "RedirectOutput"
+```
 
 After add arguments to env and debugOption, it works!
 - At first, `env` has no arguments. I guess, this is why the variables displays nothing.
