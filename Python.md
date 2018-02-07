@@ -225,11 +225,11 @@ letters[0]='A'
 letters[-1]='C'
 #负的表示从后向前
 #------------list操作**
-append(x)
+list.append(x)
 #将一个元素添加到列表结尾
-extend(list)
+list.extend(list)
 #将一个列表中所有元素添加到另一个list中
-insert(i,x)
+list.insert(i,x)
 #将x插入到list中第i个位置
 ```
 ### tuple元组
