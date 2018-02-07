@@ -1,15 +1,11 @@
+# Fundamentals
 1. #后为注释
-2. Python3的print要加括号
-3. 字符串要用单引号或双引号框起来
+2. Python3的print要加括号`print()`
+3. 字符串要用单引号或双引号框起来`'string'`or`''string''`
 4. 运行方式
 * 命令行。小黑框，代码完回车直接输出
 * IDE集成开发环境
 * 在线编辑器
-5. 数据类型
-	5.1 字符串 - 表示一串字符，需要用''或""引起来
-	5.2 整数
-	5.3 浮点数 - 就是小数
-	5.4 bool（布尔） - 这个比较特殊，是用来表示逻辑“是”“非”的一种类型，它只有两个值，True和False。（注意这里没有引号，有了引号就变成字符串了）
 6. 逻辑运算符
 	>：大于
 	<：小于
@@ -21,7 +17,7 @@
 	and：逻辑“与”。如果x为True，且y为True，则x and y为True
 	or：逻辑“或”。如果x、y中至少有一个为True，则x or y为True
 7. In Python2.7   
-Input() can receive number directly, while does not worl inPython3
+Input() can receive number directly, while does not work in Python3
 	 
 8. if 条件:
 	       选择执行的语句
@@ -29,48 +25,48 @@ Input() can receive number directly, while does not worl inPython3
 * 特别说明：条件后面的冒号不能少，同样必须是英文字符。
 * 特别特别说明：if内部的语句需要有一个统一的缩进，一般用4个空格。python用这种方法替代了其他很多编程语言中的{}。你也可以选择1/2/3...个空格或者按一下tab键，但必须整个文件中都统一起来。千万不可以tab和空格混用，不然就会出现各种莫名其妙的错误。所以建议都直接用4个空格。
 9. while 条件:
-*     循环执行的语句
-*	用缩进来表示从属关系
-*	缩进相同表示同一个程序块
+* 循环执行的语句
+* 用缩进来表示从属关系
+* 缩进相同表示同一个程序块
 	
 10. 使用随机生成函数前要加上
-	from random import randint
+	`from random import randint`
 	引入模块的方法：
-	  from 模块名 import 方法名
+	  `from 模块名 import 方法名`
 	使用randint时要randint(min,max)分别为上下限
 11. 变量名不是你想起就能起的：
 *  第一个字符必须是字母或者下划线“_”
 *  剩下的部分可以是字母、下划线“_”或数字（0-9）
 * 变量名称是对大小写敏感的，myname和myName不是同一个变量。
-	几个有效的栗子：
+Correct Variables:
 ```
 		   i
 		   __my_name
 		   name_23
 		   a1b2_c3
 ```		
-		几个坏掉的栗子（想一下为什么不对）：
+Wrong variables:
 ```
 		   2things
 		   this is spaced out
 		   my-name
 ```		
-12. for循环    for…in… :
+12. for循环(Do NOT forget `:`)    `for…in… :`
 ```
-	For I in range(1,101)
+	for i in range(1,101):
 	#101 is not included
-	I do not need declaration
+	i do not need previous declaration
 ```
 13. 字符串
 	可用‘string'或“string”来表示字符串，当句子中有’时用“”
 	• 用转义符\来表示引号
-	EX: 
-	'I\'m' == "I'm"
+	`'I\'m' == "I'm"`
 	• 转义符可表示同一行
-	EX:
+```
 	print('this is a\
 	single line')
 	GOT this is a single line
+```
 14. 可以进行字符串之间的叠加
 	EX:
 ```
@@ -92,10 +88,12 @@ Input() can receive number directly, while does not worl inPython3
 	%s for strings
 ```
 15. 循环嵌套
+```
 	for i in range(1,6):   #
 	    for j in range(0,i):
 	        print'*',  #逗号使得每次循环的输出在同一行
 	    print'\n'
+```
 	最终输出一个三角形
 16. 缩进是python中表明框架的唯一手段
 	四个空格/tab为一个缩进
@@ -118,63 +116,6 @@ EX:
 	    elif ans<num: print('too small')
 	    else : print('You got the right answer, %d' %num)
 ```
-20. List   列表  
-	- 有点像数组，
-	ex:   
-`range(1,10)=[1,2,3,4,5,6,7,8,9]`
-	- List 内元素可以不一致
-	Ex:
-	L=['meat',365,True]
-	-  访问list中元素  
-	L[1]==365,L[0]='meat'
-	-  修改list中元素  
-	直接对元素赋值
-	- 向list中添加元素by using append  
-```	
-L.append(111)
-	L==['meat',365,True,111]
-```
-- 删除list中元素-del
-```
-	Del L(0)
-	L=[365,True,111}
-```
-	其他元素提前一位
-21. 操作字符串
-	• 字符串的分割
-		○ split() 按空白字符(空格、\n,\t)对字符串进行分割
-	Ex:
-	>>> sentence='I am a man'
-	>>> sentence.split()
-	['I', 'am', 'a', 'man']
-		○ Split('.') 按照.进行分割(即使.后没有字符,也会形成一个空字符)
-	• 字符串的连接
-		○ Join  返回字符串  前面为连接符，可以为空
-		','.join(['I','miss','you'])
-		'I,miss,you'
-		---------------------------
-		s = ';'
-		li = ['apple', 'pear', 'orange']
-		fruit = s.join(li)
-		print fruit
-		'apple;pear;orange'
-	• 遍历 for…in…
-	s='a string'  
-	for c in s
-	• 字符串不能通过访问修改值
-	Ex:  s[0]=b    ERROR
-	• 切片
-	>>> aword
-	'I miss you'
-	>>> aword[0:5]
-	'I mis'
-	>>> aword[:-1]
-	'I miss yo'
-	>>> aword[:]
-	'I miss you'
-	
-
-# Fundamentals
 ## 数据类型
 ### 整数int  
 ### 浮点数float(不精确存储)  
@@ -200,8 +141,47 @@ for j in range(0,3):
         print(dtree.averageGain(data[j], monkdata.attributes[i]))
 ```
 Only one '`%`  
+- 操作字符串
+    -字符串的分割
+	`split()`
+ 按空白字符(空格、\n,\t)对字符串进行分割
+```
+	>>> sentence='I am a man'
+	>>> sentence.split()
+	['I', 'am', 'a', 'man']
+```
+`Split('.')` 按照`.`进行分割(即使.后没有字符,也会形成一个空字符)
+    - 字符串的连接
+	 `Join`  返回字符串  前面为连接符，可以为空
+```
+','.join(['I','miss','you'])
+		'I,miss,you'
+		---------------------------
+		s = ';'
+		li = ['apple', 'pear', 'orange']
+		fruit = s.join(li)
+		print fruit
+		'apple;pear;orange'
+```
+    - 遍历 `for…in…`
+	```
+s='a string'  
+	for c in s
+	• 字符串不能通过访问修改值
+	Ex:  s[0]=b    ERROR
+	• 切片
+	>>> aword
+	'I miss you'
+	>>> aword[0:5]
+	'I mis'
+	>>> aword[:-1]
+	'I miss yo'
+	>>> aword[:]
+	'I miss you'
+```
 
 ### 布尔值True,False
+用来表示逻辑“是”“非”的一种类型，它只有两个值，True和False。（注意这里没有引号，有了引号就变成字符串了）
 可用and,or,not 运算
 ### 空值None
 None!=0  
