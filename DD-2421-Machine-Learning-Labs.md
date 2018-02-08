@@ -30,7 +30,7 @@ Entropy for a uniform distribution(die) is larger than it for non-uniform distri
 > Explain pruning from bias-variance trade-off perspective.
 
 ## Assignment 7
-'''import dtree
+```import dtree
 import monkdata as m
 import random
 import drawtree_qt5
@@ -77,9 +77,8 @@ def main():
 
     print(best_scores)
 
-
 main()
-'''
+```
 ---
 # Lab 2
 # Lab 3
