@@ -30,7 +30,63 @@ Entropy for a uniform distribution(die) is larger than it for non-uniform distri
 > Explain pruning from bias-variance trade-off perspective.
 
 ## Assignment 7
+'''import dtree
+import monkdata as m
+import random
+import drawtree_qt5
 
+
+# get validation data from partition
+
+def partition(data, fraction):
+    ldata = list(data)
+    random.shuffle(ldata)
+    breakPoint = int(len(ldata) * fraction)
+    return ldata[:breakPoint], ldata[breakPoint:]
+
+
+
+
+
+def main():
+    partitionset = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    best_scores = []
+    best_trees = []
+    for p in partitionset:
+        best = 0
+        best_tree = 0
+        for x in range(10):
+            monk1train, monk1val = partition(m.monk1, p)
+            initial_tree = dtree.buildTree(monk1train, m.attributes)
+            initial_score = dtree.check(initial_tree, monk1val)
+
+            while True:
+                tree_to_handle = dtree.allPruned(initial_tree)
+                max_score = 0
+                max_tree = initial_tree
+                for a in tree_to_handle:
+                    a_score = dtree.check(a, monk1val)
+                    if a_score > max_score:
+                        max_score = a_score
+                        max_tree = a
+
+
+                initial_tree = max_tree
+                initial_score = dtree.check(initial_tree, monk1val)
+                if max_score < initial_score:
+                    break
+                else:
+                    best = a_score
+                    best_tree = a
+
+        best_scores.append(best)
+        best_trees.append(best_tree)
+
+    print(best_scores)
+
+
+main()
+'''
 ---
 # Lab 2
 # Lab 3
