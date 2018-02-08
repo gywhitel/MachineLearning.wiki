@@ -58,10 +58,14 @@ We want to catch bad branches because they can seriously affect our decision tre
 Bottom right branch, should be FFT, could be avoided by pruning.
 
 ## Assignment 7
+![](https://i.imgur.com/7RTh6CQ.png)
+
 ```import dtree
 import monkdata as m
 import random
-import drawtree_qt5
+from matplotlib import pyplot as pp
+import statistics
+
 
 def partition(data, fraction):
     ldata = list(data)
@@ -69,43 +73,72 @@ def partition(data, fraction):
     breakPoint = int(len(ldata) * fraction)
     return ldata[:breakPoint], ldata[breakPoint:]
 
-def main():
+
+def main1():
     partitionset = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
     best_scores = []
-    best_trees = []
+    avg_scores = []
+    variances = []
     for p in partitionset:
+        all_scores = []
         best = 0
-        best_tree = 0
-        for x in range(10):
+        for x in range(100):
             monk1train, monk1val = partition(m.monk1, p)
             initial_tree = dtree.buildTree(monk1train, m.attributes)
             initial_score = dtree.check(initial_tree, monk1val)
+            max_score = 0
 
             while True:
                 tree_to_handle = dtree.allPruned(initial_tree)
-                max_score = 0
-                max_tree = initial_tree
+                max_in_while = 0
+                best_tree_in_while = 0
                 for a in tree_to_handle:
                     a_score = dtree.check(a, monk1val)
                     if a_score > max_score:
-                        max_score = a_score
-                        max_tree = a
+                        max_in_while = a_score
+                        best_tree_in_while = a
 
-
-                initial_tree = max_tree
-                initial_score = dtree.check(initial_tree, monk1val)
-                if max_score < initial_score:
+                if max_in_while < max_score:
                     break
-                else:
-                    best = a_score
-                    best_tree = a
+                elif max_in_while > max_score:
+                    max_score = max_in_while
+                    initial_tree = best_tree_in_while
+
+            all_scores.append(max_score)
+            if initial_score > best:
+                best = initial_score
 
         best_scores.append(best)
-        best_trees.append(best_tree)
+        avg_scores.append(sum(all_scores) / len(all_scores))
+        variances.append(statistics.variance(all_scores))
 
+    print("Best")
     print(best_scores)
+    print("Mean")
+    print(avg_scores)
+    print("Variance")
+    print(variances)
 
-main()
+    fig, axs = pp.subplots(1, 2, figsize=(5, 5))
+
+    axs[0].plot(partitionset, avg_scores, "r")
+    axs[0].set_xlabel("Fraction")
+    axs[0].set_ylabel("Average accuracy")
+
+    axs[1].plot(partitionset, variances, "b")
+    axs[1].set_xlabel("Fraction")
+    axs[1].set_ylabel("Variance")
+
+    axs[0].axis([0.3, 0.8, 0.5, 1])
+
+    for i, j in zip(partitionset, avg_scores):
+        axs[0].annotate("{:.4f}".format(j), xy=(i, j))
+    for i, j in zip(partitionset, variances):
+        axs[1].annotate("{:.6f}".format(j), xy=(i, j))
+
+    pp.show()
+
+main1()
 ```
 ---
 # Lab 2
