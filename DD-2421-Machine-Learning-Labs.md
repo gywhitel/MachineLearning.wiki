@@ -35,18 +35,11 @@ import monkdata as m
 import random
 import drawtree_qt5
 
-
-# get validation data from partition
-
 def partition(data, fraction):
     ldata = list(data)
     random.shuffle(ldata)
     breakPoint = int(len(ldata) * fraction)
     return ldata[:breakPoint], ldata[breakPoint:]
-
-
-
-
 
 def main():
     partitionset = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
