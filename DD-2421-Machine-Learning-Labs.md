@@ -27,13 +27,35 @@ Entropy for a uniform distribution (die) is larger than it is for non-uniform di
 ## Assignment 3
 ![](https://i.imgur.com/niZZTxY.png)
 ## Assignment 4
+>For splitting we choose the attribute that maximizes the information gain, Eq.3. Looking at Eq.3 how does the entropy of the subsets, Sk, look like when the information gain is maximized?
+
 Sk subset will be the minimum entropy for the best gain
 
 ![](https://i.imgur.com/09Eoppm.png)
 
+>How can we motivate using the information gain as a heuristic for picking an attribute for splitting?
+
+We want to minimize the entropy of the full tree, if we choose the best information gain as our root, we will decrease the entropy as much as we can (sometimes, this will lead to a misplaced choice, for example a5 is arguably more important for MONK-3, but a2 is classified as best information gain.) - this attribute gives us the most information available about the test.
+
+>Think about reduction in entropy after the split and what the entropy implies.
+
+It's more predictable after we remove it, because that's what lower entropy means. (Fake die, lower entropy)
+
 ## Assignment 5
+> Explain the results you get for the training and test datasets.
+
+![](https://i.imgur.com/NJLR0FX.png)
+
+MONK-1 and MONK-3 have higher information gain, and thus they are easier to build correctly for a training set, when we try the actual data on these trees the results should be much better, which is also shown in the data above.
+
 ## Assignment 6
 > Explain pruning from bias-variance trade-off perspective.
+
+We want to catch bad branches because they can seriously affect our decision trees effectivity. 
+
+![](https://i.imgur.com/e1goF0o.png)
+
+Bottom right branch, should be FFT, could be avoided by pruning.
 
 ## Assignment 7
 ```import dtree
