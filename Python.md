@@ -392,7 +392,8 @@ func(jack=20,jason=23)
 
 
 # Object-Oriented Programming
-假设我们要处理学生的成绩表，为了表示一个学生的成绩，面向过程的程序可以用一个dict表示：
+
+假设我们要处理学生的成绩表，为了表示一个学生的成绩，**面向过程**的程序可以用一个dict表示：
 ```	
 std1 = { 'name': 'Michael', 'score': 98 }
 std2 = { 'name': 'Bob', 'score': 81 }
@@ -402,7 +403,7 @@ std2 = { 'name': 'Bob', 'score': 81 }
 def print_score(std):
     print('%s: %s' % (std['name'], std['score']))
 ```
-如果采用面向对象的程序设计思想，我们首选思考的不是程序的执行流程，而是Student这种数据类型应该被视为一个对象，这个对象拥有name和score这两个属性（Property）。如果要打印一个学生的成绩，首先必须创建出这个学生对应的对象，然后，给对象发一个print_score消息，让对象自己把自己的数据打印出来。
+如果采用面向对象的程序设计思想，我们首选思考的不是程序的执行流程，而是Student这种数据类型应该被视为一个**对象**，这个对象拥有name和score这两个属性（Property/attribute）。如果要打印一个学生的成绩，首先必须创建出这个学生对应的对象，然后，给对象发一个print_score消息，让对象自己把自己的数据打印出来。
 
 
 ```
@@ -422,10 +423,10 @@ bart.print_score()
 lisa.print_score()
 ```
 
-面向对象的设计思想是从自然界中来的，因为在自然界中，类（Class）和实例（Instance）的概念是很自然的。Class是一种抽象概念，比如我们定义的Class——Student，是指学生这个概念，而实例（Instance）则是一个个具体的Student，比如，Bart Simpson和Lisa Simpson是两个具体的Student。
+面向对象的设计思想是从自然界中来的，因为在自然界中，**类（Class）**和**实例（Instance）**的概念是很自然的。Class是一种抽象概念，比如我们定义的Class——Student，是指学生这个概念，而实例（Instance）则是一个个具体的Student，比如，Bart Simpson和Lisa Simpson是两个具体的Student(instance)。
 	
 ```
-	1 ﻿class student():
+	1  class student():
 	2         def __init__(self,name,score):
 	3                 self.name = name
 	4                 self.score = score
@@ -435,7 +436,7 @@ lisa.print_score()
 	8 
 	9 bart = student('Bart',80)
 	
-	1 ﻿>>> bart.print_score() 
+	1 >>> bart.print_score() 
 	Use method print_score(empty argument)
 	2 The score of Bart is 80
 	
@@ -454,6 +455,17 @@ lisa.print_score()
 	15 'M'
 	Give the class a new attribute. Its instances can share the attribute
 ```
+We can also define a subclass of a class
+```
+class StudentPython(Student):
+    language = 'Python'
+    IDE = 'VS Code'
+    def program(self):
+        return ...
+
+class subclassName(className):
+```
+We defined a subclass StudentPython of class Student. The subclass inherit the methods and attributes of its parent class.
 
 # Problems
 ## Breakpoint cannot be hit while debugging in VSCode
