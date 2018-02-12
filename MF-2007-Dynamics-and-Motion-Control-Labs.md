@@ -40,6 +40,7 @@ M =
 ```
 - step response
 - frequency response
+![](https://raw.githubusercontent.com/gywhitel/Programming/master/Photos/Exer1.png)
 ### compare the step response for all states
 - compare with poles
 - Conclusion
@@ -124,8 +125,10 @@ MC =
        (s+5.094e-06)
  
 ```
+![](https://github.com/gywhitel/Programming/blob/master/Photos/ex2pz.png)
 - step response
 - frequency response
+![](https://github.com/gywhitel/Programming/blob/master/Photos/ex2bode.png?raw=true)
 ### Simulink
 - Transfre Function Model
 - state space model
