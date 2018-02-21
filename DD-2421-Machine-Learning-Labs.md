@@ -142,4 +142,28 @@ main1()
 ```
 ---
 # Lab 2
+```
+import numpy
+import random
+import math
+import matplotlib
+import scipy
+
+
+# Parameters
+N = 
+C = 
+
+
+def objective():
+    'return the scalar value in the dual form'
+    pass
+
+
+def start(x):
+    'give a vector an initial value'
+    pass
+
+bounds = [(0,C) for b in range(N)]
+```
 # Lab 3
