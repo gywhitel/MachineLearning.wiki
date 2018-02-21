@@ -143,27 +143,71 @@ main1()
 ---
 # Lab 2
 ```
-import numpy
-import random
-import math
-import matplotlib
-import scipy
-
+import numpy, random, math
+from scipy.optimize import minimize
+import matplotlib.pyplot as plt
 
 # Parameters
-N = 
-C = 
+# N = number of training samples
+# C = biggest value possible, 0 is smallest
+# XC = second constraint from (10)
+# P = N x N matrix
+N = 0
+C = 0
+XC = 0
+P = numpy.zeros((N, N))
 
 
-def objective():
-    'return the scalar value in the dual form'
+
+def objective(a):
+    """
+
+    :param a: vector
+    :return: the scalar value in the dual form
+    """
+    # ( 1/2 Sum i Sum j ai aj Pij ) - Sum  
     pass
 
 
-def start(x):
-    'give a vector an initial value'
-    pass
+def start():
+    """
+    :return: give a vector an initial value
+    """
+    return numpy.zeros(N)
+
+def kernel_linear(x, y):
+    """
+    :param x: vector
+    :param y: vector
+    :return: scalar product of x transposed multiplied with y
+    """
+    return numpy.transpose(x) * y
+
+def kernel_polynomial(x, y, p):
+    """
+
+    :param x: vector
+    :param y: vector
+    :param p: degree
+    :return:
+    """
+    return (numpy.transpose(x) * y + 1)**p
+
+def kernel_radial(x, y, o):
+    """
+
+    :param x: vector
+    :param y: vector
+    :param o: sigma
+    :return:
+    """
+    return math.e ** (-(numpy.transpose(x-y) * (x-y)**2)/(2*o**2))
 
 bounds = [(0,C) for b in range(N)]
+
+def main():
+    ret = minimize(objective, start, bounds=B, constraints = XC)
+    alpha = ret[x]
+
 ```
 # Lab 3
