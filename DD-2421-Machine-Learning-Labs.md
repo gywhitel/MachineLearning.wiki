@@ -157,16 +157,25 @@ C = 0
 XC = 0
 P = numpy.zeros((N, N))
 
+class data():
+    '''Dataset  
+     **Feature** 2D vectors: coordinates  
+     **classes**(1/-1) t
+    '''
+	def __init__(self, coordinates, classes):
+		self.inputs = coordinates
+		self.targets = classes
 
 
 def objective(a):
     """
 
-    :param a: vector
+    :param a: vector  
     :return: the scalar value in the dual form
     """
-    # ( 1/2 Sum i Sum j ai aj Pij ) - Sum  
-    pass
+    # ( 1/2* Sum i Sum j ai aj Pij ) - Sum  
+    p = 
+    return 1/2 * numpy.sum(numpy.dot(a,p)) 
 
 
 def start():
@@ -177,8 +186,8 @@ def start():
 
 def kernel_linear(x, y):
     """
-    :param x: vector
-    :param y: vector
+    :param x: vector  
+    :param y: vector  
     :return: scalar product of x transposed multiplied with y
     """
     return numpy.transpose(x) * y
@@ -186,9 +195,9 @@ def kernel_linear(x, y):
 def kernel_polynomial(x, y, p):
     """
 
-    :param x: vector
-    :param y: vector
-    :param p: degree
+    :param x: vector  
+    :param y: vector  
+    :param p: degree    
     :return:
     """
     return (numpy.transpose(x) * y + 1)**p
@@ -196,9 +205,9 @@ def kernel_polynomial(x, y, p):
 def kernel_radial(x, y, o):
     """
 
-    :param x: vector
-    :param y: vector
-    :param o: sigma
+    :param x: vector  
+    :param y: vector  
+    :param o: sigma  
     :return:
     """
     return math.e ** (-(numpy.transpose(x-y) * (x-y)**2)/(2*o**2))
@@ -208,6 +217,5 @@ bounds = [(0,C) for b in range(N)]
 def main():
     ret = minimize(objective, start, bounds=B, constraints = XC)
     alpha = ret[x]
-
 ```
 # Lab 3
