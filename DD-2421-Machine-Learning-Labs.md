@@ -143,6 +143,8 @@ main1()
 ---
 # Lab 2
 
+## 1.Move the clusters around to make it easier or harder for the classifier to find a decent boundary. Pay attention to when the qt function prints an error message that it can not find a solution
+
 ![](https://i.imgur.com/yJM1NJP.png)
 
 Linear, unsolvable (Everything is on a straight line)
@@ -160,7 +162,6 @@ classA = numpy.concatenate((numpy.random.randn(10,2) * V + [1.5,0.5] , numpy.ran
 classB = numpy.random.randn(20,2) * V + [1.5, 0.5]
 ```
 
-## 1.Move the clusters around to make it easier or harder for the classifier to find a decent boundary. Pay attention to when the qt function prints an error message that it can not find a solution
 
 ## 2.Implement some of the non-linear kernels. you should be able to classify very hard datasets
 
