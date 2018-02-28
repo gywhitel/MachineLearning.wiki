@@ -142,6 +142,18 @@ main1()
 ```
 ---
 # Lab 2
+
+![](blob:https://imgur.com/27fb47ef-ddff-49b6-9a76-6255e15aa4e3)
+Linear, unsolvable (Everything is on a straight line)
+
+![](https://i.imgur.com/Vj8Bx3z.png)
+Polynomial, unsolvable?, p = 2, test generated with great variance (V = 1)
+
+![](https://i.imgur.com/NZICYHJ.png)
+Radial, generated with overlapping (V=1)
+```classA = numpy.concatenate((numpy.random.randn(10,2) * V + [1.5,0.5] , numpy.random.rand(10,2) * V + [-1.5, 0.5]))
+classB = numpy.random.randn(20,2) * V + [1.5, 0.5]```
+
 ```
 import numpy, random, math
 from scipy.optimize import minimize
