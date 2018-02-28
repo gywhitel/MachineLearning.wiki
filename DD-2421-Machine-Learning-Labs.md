@@ -144,15 +144,21 @@ main1()
 # Lab 2
 
 ![](https://i.imgur.com/yJM1NJP.png)
+
 Linear, unsolvable (Everything is on a straight line)
 
 ![](https://i.imgur.com/Vj8Bx3z.png)
+
 Polynomial, unsolvable?, p = 2, test generated with great variance (V = 1)
 
 ![](https://i.imgur.com/NZICYHJ.png)
+
 Radial, generated with overlapping (V=1)
-```classA = numpy.concatenate((numpy.random.randn(10,2) * V + [1.5,0.5] , numpy.random.rand(10,2) * V + [-1.5, 0.5]))
-classB = numpy.random.randn(20,2) * V + [1.5, 0.5]```
+
+```
+classA = numpy.concatenate((numpy.random.randn(10,2) * V + [1.5,0.5] , numpy.random.rand(10,2) * V + [-1.5, 0.5]))
+classB = numpy.random.randn(20,2) * V + [1.5, 0.5]
+```
 
 ```
 import numpy, random, math
