@@ -143,7 +143,7 @@ main1()
 ---
 # Lab 2
 
-![](blob:https://imgur.com/27fb47ef-ddff-49b6-9a76-6255e15aa4e3)
+![](https://i.imgur.com/yJM1NJP.png)
 Linear, unsolvable (Everything is on a straight line)
 
 ![](https://i.imgur.com/Vj8Bx3z.png)
