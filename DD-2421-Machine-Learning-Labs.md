@@ -160,90 +160,14 @@ classA = numpy.concatenate((numpy.random.randn(10,2) * V + [1.5,0.5] , numpy.ran
 classB = numpy.random.randn(20,2) * V + [1.5, 0.5]
 ```
 
-```
-import numpy, random, math
-from scipy.optimize import minimize
-import matplotlib.pyplot as plt
+## 1.Move the clusters around to make it easier or harder for the classifier to find a decent boundary. Pay attention to when the qt function prints an error message that it can not find a solution
 
-# Parameters
-# N = number of training samples
-# C = biggest value possible, 0 is smallest
-# XC = second constraint from (10)
-# P = N x N matrix
-N = 0
-C = 0
-XC = 0
-P = numpy.zeros((N, N))
+## 2.Implement some of the non-linear kernels. you should be able to classify very hard datasets
 
-class data():
-    '''Dataset  
-     **Feature** 2D vectors: coordinates  
-     **classes**(1/-1) t
-    '''
-	def __init__(self, coordinates, classes):
-		self.inputs = coordinates
-		self.targets = classes
+## 3.The non-linear kernels have parameters; explore how they influence the decision boundary. Reason about this in terms of the bias-variance trade-off
 
+## 4.Explore the role of the parameter C. What happens for very large/small values?
 
-def objective(a):
-    """
-
-    :param a: vector  
-    :return: the scalar value in the dual form
-    """
-    # ( 1/2* Sum i Sum j ai aj Pij ) - Sum  
-    p = 
-    return 1/2 * numpy.sum(numpy.dot(a,p)) 
-
-
-def start():
-    """
-    :return: give a vector an initial value
-    """
-    return numpy.zeros(N)
-
-def kernel_linear(x, y):
-    """
-    :param x: vector  
-    :param y: vector  
-    :return: scalar product of x transposed multiplied with y
-    """
-    return numpy.transpose(x) * y
-
-def kernel_polynomial(x, y, p):
-    """
-
-    :param x: vector  
-    :param y: vector  
-    :param p: degree    
-    :return:
-    """
-    return (numpy.transpose(x) * y + 1)**p
-
-def kernel_radial(x, y, o):
-    """
-
-    :param x: vector  
-    :param y: vector  
-    :param o: sigma  
-    :return:
-    """
-    return math.e ** (-(numpy.transpose(x-y) * (x-y)**2)/(2*o**2))
-
-bounds = [(0,C) for b in range(N)]
-
-def main():
-    ret = minimize(objective, start, bounds=B, constraints = XC)
-    alpha = ret[x]
-```
-## Move the clusters around to make it easier or harder for the classifier to find a decent boundary. Pay attention to when the qt function prints an error message that it can not find a solution
-
-## Implement some of the non-linear kernels. you should be able to classify very hard datasets
-
-## The non-linear kernels have parameters; explore how they influence the decision boundary. Reason about this in terms of the bias-variance trade-off
-
-## Explore the role of the parameter C. What happens for very large/small values?
-
-## Imagine that you are given data that is not easily separable. When should you opt for more slack rather than going for a more complex model and vice versa?
+## 5.Imagine that you are given data that is not easily separable. When should you opt for more slack rather than going for a more complex model and vice versa?
 
 # Lab 3
