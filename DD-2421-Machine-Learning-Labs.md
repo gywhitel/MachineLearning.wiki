@@ -236,4 +236,14 @@ def main():
     ret = minimize(objective, start, bounds=B, constraints = XC)
     alpha = ret[x]
 ```
+## Move the clusters around to make it easier or harder for the classifier to find a decent boundary. Pay attention to when the qt function prints an error message that it can not find a solution
+
+## Implement some of the non-linear kernels. you should be able to classify very hard datasets
+
+## The non-linear kernels have parameters; explore how they influence the decision boundary. Reason about this in terms of the bias-variance trade-off
+
+## Explore the role of the parameter C. What happens for very large/small values?
+
+## Imagine that you are given data that is not easily separable. When should you opt for more slack rather than going for a more complex model and vice versa?
+
 # Lab 3
