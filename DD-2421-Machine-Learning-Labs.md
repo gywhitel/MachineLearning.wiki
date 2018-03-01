@@ -172,3 +172,33 @@ classB = numpy.random.randn(20,2) * V + [1.5, 0.5]
 ## 5.Imagine that you are given data that is not easily separable. When should you opt for more slack rather than going for a more complex model and vice versa?
 
 # Lab 3
+```
+import numpy
+
+
+class data:
+    'Features and labels'
+
+    def __init__(self, feature, label):
+        self.feature = feature
+        self.label = label
+
+
+# Read data from txt files
+irisx = []
+irisy = []
+with open('D:\Python\MachineLearning\Lab3\irisX.txt') as f:
+	for vector in f:
+		irisx.append(vector.strip().split('\n'))
+
+with open('D:\Python\MachineLearning\Lab3\irisY.txt') as f:
+	for vector in f:
+		irisy.append(vector.strip().split('\n'))
+
+# len(irisX)*2
+iris = []
+for i in range(0,len(irisx)):
+    iris.append(data(irisx[i],irisy[i]))
+
+
+```
